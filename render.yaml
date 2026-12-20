@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: dharmu-yt-live-panel
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: ADMIN_API_TOKEN
+        sync: false
+      - key: WEB_SECRET
+        generateValue: true
+      - key: DATA_DIR
+        value: /var/data
